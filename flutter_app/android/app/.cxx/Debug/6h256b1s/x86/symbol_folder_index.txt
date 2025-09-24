@@ -1,0 +1,1 @@
+C:\Users\BYada\AndroidStudioProjects\flutter_chat_app_with_nodejs\flutter_app\build\app\intermediates\cxx\Debug\6h256b1s\obj\x86

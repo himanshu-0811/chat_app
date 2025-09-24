@@ -16,8 +16,8 @@ dependencies:
   crypto: ^3.0.3
   hive_flutter: ^1.1.0
   random_string: ^2.3.1
-  flutter_keyboard_visibility: ^5.4.1
-  askless: ^3.1.1
+  flutter_keyboard_visibility: ^6.0.0
+  askless: 3.0.2
 
 dev_dependencies:
   flutter_test:
@@ -82,3 +82,6 @@ flutter:
         - asset: assets/fonts/RedHatDisplay/RedHatDisplay-BlackItalic.ttf
           weight: 800
           style: italic
+
+dependency_overrides:
+  flutter_webrtc: ^1.2.0

@@ -14,25 +14,25 @@ AppDataSource.initialize().then(async () => {
         controller.initializeRoutes(server);
     }
 
-    server.init({
-        wsOptions: { port: 3000, },
-        debugLogs: false,
-        sendInternalErrorsToClient: false,
-        requestTimeoutInMs: 7 * 1000,
-        authenticate: async (credential, accept, reject) : Promise<void> => {
-            if (credential && credential["accessToken"]) {
-                const result = verifyJwtAccessToken(credential["accessToken"]);
-                if (!result.valid) {
-                    reject({credentialErrorCode: "EXPIRED_ACCESS_TOKEN"});
-                    return;
-                }
-                accept.asAuthenticatedUser({ userId: result.userId,  });
+server.init({
+    wsOptions: { port: 3000, host: "0.0.0.0" },
+    debugLogs: false,
+    sendInternalErrorsToClient: false,
+    requestTimeoutInMs: 7 * 1000,
+    authenticate: async (credential, accept, reject) : Promise<void> => {
+        if (credential && credential["accessToken"]) {
+            const result = verifyJwtAccessToken(credential["accessToken"]);
+            if (!result.valid) {
+                reject({credentialErrorCode: "EXPIRED_ACCESS_TOKEN"});
                 return;
             }
+            accept.asAuthenticatedUser({ userId: result.userId });
+            return;
+        }
+        reject({credentialErrorCode: "MISSING_CREDENTIAL"});
+    },
+});
 
-            reject({credentialErrorCode: "MISSING_CREDENTIAL"});
-        },
-    });
 
     server.start();
     console.log("started on "+server.localUrl);

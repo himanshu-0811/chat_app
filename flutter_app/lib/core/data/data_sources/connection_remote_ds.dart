@@ -4,7 +4,10 @@
 import 'package:askless/index.dart';
 
 class ConnectionRemoteDS {
-  final String serverUrl = "ws://192.168.0.8:3000"; // TODO: Replace with your websocket server URL here (e.g. IPv4)
+  final String serverUrl = "ws://10.50.178.155:3000";
+
+  //final String serverUrl = "ws://192.168.0.101:3000";(Home Wifi)
+// TODO: Replace with your websocket server URL here (e.g. IPv4)
 
   void start({required OnAutoReauthenticationFails onAutoReauthenticationFails}) {
     AsklessClient.instance.start(
